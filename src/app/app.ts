@@ -1,12 +1,33 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, OnInit, inject } from '@angular/core';
+import { ProductService } from './core/services/product.service';
+import { environment } from '../environments/environment';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  standalone: true,
+  imports: [],
   templateUrl: './app.html',
+  styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('coffee_website');
+export class App implements OnInit {
+
+  productService = inject(ProductService);
+
+  strapiUrl = environment.strapiUrl;
+
+  ngOnInit(): void {
+    this.productService.getProducts();
+  }
+
+  getImageUrl(url: string | undefined | null): string {
+    if (!url) return '';
+
+    // Cloudinary u otro proveedor externo
+    if (/^https?:\/\//i.test(url)) {
+      return url;
+    }
+
+    // Archivos almacenados localmente en Strapi
+    return `${environment.strapiUrl}${url}`;
+  }
 }
