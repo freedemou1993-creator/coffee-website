@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://TU-CMS.onrender.com/api',
-  strapiUrl: 'https://TU-CMS.onrender.com',
+  apiUrl: 'https://coffee-cms-tvfj.onrender.com/api',
+  strapiUrl: 'https://coffee-cms-tvfj.onrender.com',
 };
